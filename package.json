@@ -1,0 +1,24 @@
+{
+  "name": "car-maintenance-tracker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/estebansar/car-maintenance-tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/estebansar/car-maintenance-tracker/issues"
+  },
+  "homepage": "https://github.com/estebansar/car-maintenance-tracker#readme",
+  "devDependencies": {
+    "vite": "^6.4.3"
+  }
+}

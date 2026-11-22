@@ -1,0 +1,12 @@
+# Personal project notes
+PROJECT_PROGRESS.md
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+
+# Environment variables
+.env
+.env.local

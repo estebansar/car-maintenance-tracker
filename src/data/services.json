@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Oil Change"
+  },
+  {
+    "id": 2,
+    "name": "Tire Rotation"
+  },
+  {
+    "id": 3,
+    "name": "Brake Replacement"
+  },
+  {
+    "id": 4,
+    "name": "Air Filter Replacement"
+  },
+  {
+    "id": 5,
+    "name": "Battery Replacement"
+  },
+  {
+    "id": 6,
+    "name": "Transmission Service"
+  },
+  {
+    "id": 7,
+    "name": "Coolant Service"
+  },
+  {
+    "id": 8,
+    "name": "Other Repair"
+  }
+]

@@ -6,3 +6,12 @@ export function getVehicles() {
 export function saveVehicles(vehicles) {
   localStorage.setItem("vehicles", JSON.stringify(vehicles));
 }
+
+export function getMaintenance() {
+  const maintenance = localStorage.getItem("maintenance");
+  return maintenance ? JSON.parse(maintenance) : [];
+}
+
+export function saveMaintenance(maintenance) {
+  localStorage.setItem("maintenance", JSON.stringify(maintenance));
+}

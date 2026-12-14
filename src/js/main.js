@@ -1,9 +1,10 @@
-import { getVehicles, getMaintenance } from "./storage.js";
+import { getVehicles, getMaintenance, getTodos } from "./storage.js";
 import { loadHeaderFooter } from "./utils.js";
 
 loadHeaderFooter();
 
 const vehicles = getVehicles();
+const todos = getTodos();
 
 const vehicleList = document.querySelector("#vehicle-list");
 if (vehicles.length === 0) {
@@ -55,6 +56,22 @@ vehicles.forEach(function (vehicle) {
 
   vehicleCard.querySelectorAll("p")[1].textContent =
     `Mileage: ${vehicle.mileage.toLocaleString()} miles`;
+
+  // count planned maintenance tasks for each vehicle
+  const taskCount = todos.filter(function (todo) {
+    return todo.vehicleId === vehicle.id;
+  }).length;
+
+  const taskStatus = document.createElement("p");
+  taskStatus.classList.add("planned-status");
+
+  if (taskCount > 0) {
+    taskStatus.textContent = `🟠 ${taskCount} planned maintenance ${taskCount === 1 ? "task" : "tasks"}`;
+  } else {
+    taskStatus.textContent = "🟢 No planned maintenance tasks";
+  }
+
+  vehicleCard.appendChild(taskStatus);
 
   const detailsLink = document.createElement("a");
 

@@ -641,3 +641,90 @@ nav .add-vehicle-button:hover {
   font-size: 18px;
   margin-bottom: 12px;
 }
+
+/* AI assistant and maintenance to-do list */
+
+.ai-recommendation,
+.todo-item {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.ai-recommendation p,
+.todo-item p {
+  margin: 0 0 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.add-todo-button,
+.complete-todo-button,
+.remove-todo-button {
+  font-size: 14px;
+  padding: 10px 14px;
+}
+
+.complete-todo-button {
+  background-color: var(--accent);
+  margin-right: 8px;
+  margin-bottom: 6px;
+}
+
+.complete-todo-button:hover {
+  background-color: var(--primary);
+}
+
+.remove-todo-button {
+  background-color: var(--white);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.remove-todo-button:hover {
+  background-color: var(--border);
+}
+
+.ai-disclaimer {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+#ai-status {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+#ai-assistant button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive AI and planned maintenance cards */
+
+#ai-recommendations,
+#todo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.ai-recommendation,
+.todo-item {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ai-recommendation p,
+.todo-item p {
+  flex: 1;
+}
+
+.todo-item {
+  display: block;
+}

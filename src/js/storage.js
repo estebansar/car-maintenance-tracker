@@ -15,3 +15,14 @@ export function getMaintenance() {
 export function saveMaintenance(maintenance) {
   localStorage.setItem("maintenance", JSON.stringify(maintenance));
 }
+
+// maintenance to-do list storage
+
+export function getTodos() {
+  const todos = localStorage.getItem("todos");
+  return todos ? JSON.parse(todos) : [];
+}
+
+export function saveTodos(todos) {
+  localStorage.setItem("todos", JSON.stringify(todos));
+}

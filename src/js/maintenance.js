@@ -3,6 +3,8 @@ import {
   getMaintenance,
   saveMaintenance,
   saveVehicles,
+  getTodos,
+  saveTodos,
 } from "./storage.js";
 import { loadHeaderFooter } from "./utils.js";
 import { resizePhoto } from "./photoHelper.js";
@@ -12,6 +14,12 @@ loadHeaderFooter();
 const params = new URLSearchParams(window.location.search);
 
 const vehicleId = Number(params.get("id"));
+
+const todoId = Number(params.get("todoId"));
+
+const plannedTask = getTodos().find(function (todo) {
+  return todo.id === todoId && todo.vehicleId === vehicleId;
+});
 
 const vehicles = getVehicles();
 
@@ -52,6 +60,12 @@ async function loadServices() {
 loadServices();
 
 const maintenanceForm = document.querySelector("#maintenance-form");
+
+// fill in notes from the planned maintenance task
+
+if (plannedTask) {
+  document.querySelector("#notes").value = plannedTask.task;
+}
 
 maintenanceForm.addEventListener("submit", async function (event) {
   event.preventDefault();
@@ -102,6 +116,16 @@ maintenanceForm.addEventListener("submit", async function (event) {
   if (record.mileage > vehicle.mileage) {
     vehicle.mileage = record.mileage;
     saveVehicles(vehicles);
+  }
+
+  // remove the completed task from the to-do list
+
+  if (plannedTask) {
+    const updatedTodos = getTodos().filter(function (todo) {
+      return todo.id !== plannedTask.id;
+    });
+
+    saveTodos(updatedTodos);
   }
 
   window.location.href = `/vehicle-details/?id=${vehicleId}`;

@@ -1,6 +1,13 @@
-import { getVehicles, getMaintenance, saveVehicles } from "./storage.js";
+import {
+  getVehicles,
+  getMaintenance,
+  saveVehicles,
+  getTodos,
+  saveTodos,
+} from "./storage.js";
 import { loadHeaderFooter } from "./utils.js";
 import { resizePhoto } from "./photoHelper.js";
+import { getRecommendations } from "./aiHelper.js";
 
 loadHeaderFooter();
 
@@ -186,3 +193,126 @@ if (vehicle) {
 } else {
   vehicleInfo.textContent = "Vehicle not found.";
 }
+
+const generateButton = document.querySelector("#generate-recommendations");
+const aiStatus = document.querySelector("#ai-status");
+const aiRecommendations = document.querySelector("#ai-recommendations");
+
+generateButton.addEventListener("click", async function () {
+  if (!vehicle) {
+    aiStatus.textContent = "Vehicle not found.";
+    return;
+  }
+
+  generateButton.disabled = true;
+  aiStatus.textContent = "Generating maintenance recommendations...";
+  aiRecommendations.textContent = "";
+
+  try {
+    const recommendations = await getRecommendations(vehicle, vehicleRecords);
+
+    recommendations.forEach(function (recommendation) {
+      const item = document.createElement("div");
+      item.classList.add("ai-recommendation");
+
+      const text = document.createElement("p");
+      text.textContent = recommendation;
+
+      const addButton = document.createElement("button");
+      addButton.textContent = "+ Add to To-Do";
+      addButton.classList.add("add-todo-button");
+
+      addButton.addEventListener("click", function () {
+        const todos = getTodos();
+
+        const exists = todos.some(function (todo) {
+          return todo.vehicleId === vehicleId && todo.task === recommendation;
+        });
+
+        if (exists) {
+          addButton.textContent = "Already Added";
+          return;
+        }
+
+        todos.push({
+          id: Date.now(),
+          vehicleId: vehicleId,
+          task: recommendation,
+        });
+
+        try {
+          saveTodos(todos);
+          addButton.textContent = "Added";
+          addButton.disabled = true;
+          showTodos();
+        } catch (error) {
+          console.error(error);
+          aiStatus.textContent = "Unable to save the task.";
+        }
+      });
+
+      item.appendChild(text);
+      item.appendChild(addButton);
+      aiRecommendations.appendChild(item);
+    });
+
+    aiStatus.textContent = "";
+  } catch (error) {
+    console.error(error);
+    aiStatus.textContent = error.message;
+  } finally {
+    generateButton.disabled = false;
+  }
+});
+
+// display planned maintenance tasks
+
+function showTodos() {
+  const todoList = document.querySelector("#todo-list");
+  todoList.textContent = "";
+
+  const todos = getTodos().filter(function (todo) {
+    return todo.vehicleId === vehicleId;
+  });
+
+  if (todos.length === 0) {
+    todoList.textContent = "No planned maintenance yet.";
+    return;
+  }
+
+  todos.forEach(function (todo) {
+    const item = document.createElement("div");
+    item.classList.add("todo-item");
+
+    const text = document.createElement("p");
+    text.textContent = todo.task;
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.classList.add("remove-todo-button");
+
+    removeButton.addEventListener("click", function () {
+      const updatedTodos = getTodos().filter(function (task) {
+        return task.id !== todo.id;
+      });
+
+      saveTodos(updatedTodos);
+      showTodos();
+    });
+
+    const completeButton = document.createElement("button");
+    completeButton.textContent = "Complete Service";
+    completeButton.classList.add("complete-todo-button");
+
+    completeButton.addEventListener("click", function () {
+      window.location.href = `/add-maintenance/?id=${vehicleId}&todoId=${todo.id}`;
+    });
+
+    item.appendChild(text);
+    item.appendChild(completeButton);
+    item.appendChild(removeButton);
+    todoList.appendChild(item);
+  });
+}
+
+showTodos();

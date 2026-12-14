@@ -425,3 +425,219 @@ nav .add-vehicle-button:hover {
   background-color: #1e6949;
   color: var(--white);
 }
+
+/* Upcoming maintenance */
+.maintenance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-top: 12px;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.maintenance-item h3 {
+  font-size: 16px;
+  margin: 0 0 4px;
+  text-transform: capitalize;
+}
+
+.maintenance-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.maintenance-mileage {
+  background-color: #e1f3e9;
+  color: var(--accent);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .maintenance-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Vehicle information layout */
+.vehicle-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.vehicle-photo-panel {
+  min-width: 0;
+}
+
+.vehicle-photo-panel #detail-photo {
+  max-width: none;
+  width: 100%;
+}
+
+.vehicle-information h2 {
+  margin-top: 0;
+  text-transform: capitalize;
+}
+
+.vehicle-information p {
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+@media (max-width: 768px) {
+  .vehicle-overview {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.add-maintenance-button {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--white);
+  padding: 12px 20px;
+  margin-top: 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.add-maintenance-button:hover {
+  background-color: var(--primary);
+}
+
+/* Maintenance history receipts */
+#maintenance-history {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+
+.maintenance-receipt {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.maintenance-receipt h3 {
+  margin: 0 0 8px;
+}
+
+.maintenance-receipt p {
+  margin: 8px 0;
+}
+
+.receipt-date {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.receipt-divider {
+  border-top: 2px dashed var(--border);
+  margin: 12px 0;
+}
+
+.receipt-notes {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.maintenance-receipt .receipt-cost {
+  margin: 0;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#maintenance-history {
+  align-items: start;
+}
+
+.maintenance-receipt summary {
+  cursor: pointer;
+  position: relative;
+  list-style: none;
+}
+
+.maintenance-receipt summary::-webkit-details-marker {
+  display: none;
+}
+
+.maintenance-receipt summary::after {
+  content: "▼";
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.maintenance-receipt[open] summary::after {
+  content: "▲";
+}
+
+.maintenance-receipt summary h3 {
+  padding-right: 25px;
+}
+
+.receipt-content {
+  padding-top: 10px;
+}
+
+.receipt-location {
+  overflow-wrap: anywhere;
+}
+
+.view-receipt-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.receipt-image {
+  width: 100%;
+  height: auto;
+  margin-top: 15px;
+  border-radius: 6px;
+}
+
+.maintenance-receipt {
+  padding: 16px;
+}
+
+.receipt-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.receipt-summary .receipt-date {
+  margin: 0;
+}
+
+.maintenance-receipt summary h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}

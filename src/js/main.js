@@ -96,9 +96,24 @@ async function showUpcomingMaintenance() {
         const lastService = records[0];
         const nextMileage = lastService.mileage + service.intervalMiles;
 
-        const item = document.createElement("p");
+        const item = document.createElement("div");
+        item.classList.add("maintenance-item");
 
-        item.textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model} - ${service.name}: ${nextMileage.toLocaleString()} miles`;
+        item.innerHTML = `
+          <div>
+            <h3></h3>
+            <p></p>
+          </div>
+          <span class="maintenance-mileage"></span>
+        `;
+
+        item.querySelector("h3").textContent =
+          `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
+
+        item.querySelector("p").textContent = service.name;
+
+        item.querySelector(".maintenance-mileage").textContent =
+          `Due at ${nextMileage.toLocaleString()} miles`;
 
         upcomingList.appendChild(item);
       }

@@ -22,33 +22,74 @@ const maintenance = getMaintenance();
 const vehicleRecords = maintenance.filter(function (record) {
   return record.vehicleId === vehicleId;
 });
+vehicleRecords.sort(function (a, b) {
+  return new Date(b.date) - new Date(a.date);
+});
 
 if (vehicleRecords.length === 0) {
   maintenanceHistory.textContent = "No maintenance records yet.";
 } else {
   vehicleRecords.forEach(function (record) {
-    const service = document.createElement("div");
+    const service = document.createElement("details");
+    service.classList.add("maintenance-receipt");
 
     service.innerHTML = `
-      <h3></h3>
-      <p></p>
-      <p></p>
-      <p></p>
-      <p></p>
+      <summary>
+        <h3></h3>
+        <div class="receipt-summary">
+          <p class="receipt-date"></p>
+          <p class="receipt-cost"></p>
+        </div>
+      </summary>
+
+      <div class="receipt-content">
+        <div class="receipt-divider"></div>
+        <p class="receipt-mileage"></p>
+        <p class="receipt-location"></p>
+        <p class="receipt-notes"></p>
+      </div>
     `;
 
     service.querySelector("h3").textContent = record.service;
 
-    service.querySelectorAll("p")[0].textContent = `Date: ${record.date}`;
+    service.querySelector(".receipt-date").textContent = `Date: ${record.date}`;
 
-    service.querySelectorAll("p")[1].textContent =
-      `Mileage: ${record.mileage} miles`;
+    service.querySelector(".receipt-mileage").textContent =
+      `Mileage: ${record.mileage.toLocaleString()} miles`;
 
-    service.querySelectorAll("p")[2].textContent =
+    service.querySelector(".receipt-cost").textContent =
       `Cost: ${record.cost ? "$" + record.cost : "Not provided"}`;
 
-    service.querySelectorAll("p")[3].textContent =
+    service.querySelector(".receipt-location").textContent =
+      `Service Location: ${record.location || "Not provided"}`;
+
+    service.querySelector(".receipt-notes").textContent =
       `Notes: ${record.notes || "None"}`;
+
+    if (record.receipt) {
+      const receiptButton = document.createElement("button");
+      receiptButton.textContent = "View Receipt";
+      receiptButton.classList.add("view-receipt-button");
+
+      const receiptImage = document.createElement("img");
+      receiptImage.src = record.receipt;
+      receiptImage.alt = "Service receipt";
+      receiptImage.classList.add("receipt-image");
+      receiptImage.hidden = true;
+
+      receiptButton.addEventListener("click", function () {
+        receiptImage.hidden = !receiptImage.hidden;
+
+        receiptButton.textContent = receiptImage.hidden
+          ? "View Receipt"
+          : "Hide Receipt";
+      });
+
+      const receiptContent = service.querySelector(".receipt-content");
+
+      receiptContent.appendChild(receiptButton);
+      receiptContent.appendChild(receiptImage);
+    }
 
     maintenanceHistory.appendChild(service);
   });
@@ -56,14 +97,22 @@ if (vehicleRecords.length === 0) {
 
 if (vehicle) {
   vehicleInfo.innerHTML = `
-    <h2></h2>
-    <div class="vehicle-image" id="detail-photo"></div>
-    <label for="change-photo" class="change-photo-button">Add / Change Photo</label>
-    <input type="file" id="change-photo" accept="image/*" />
-    <p></p>
-    <p></p>
-  `;
+    <div class="vehicle-overview">
+      <div class="vehicle-photo-panel">
+        <div class="vehicle-image" id="detail-photo"></div>
+        <label for="change-photo" class="change-photo-button">
+          Add / Change Photo
+        </label>
+        <input type="file" id="change-photo" accept="image/*" />
+      </div>
 
+      <div class="vehicle-information">
+        <h2></h2>
+        <p></p>
+        <p></p>
+      </div>
+    </div>
+  `;
   const detailPhoto = document.querySelector("#detail-photo");
   const changePhoto = document.querySelector("#change-photo");
 
@@ -115,17 +164,25 @@ if (vehicle) {
   vehicleInfo.querySelector("h2").textContent =
     `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
 
-  vehicleInfo.querySelectorAll("p")[0].textContent =
-    `Nickname: ${vehicle.nickname || "None"}`;
+  const nickname = vehicleInfo.querySelectorAll("p")[0];
+
+  if (vehicle.nickname) {
+    nickname.textContent = `Nickname: ${vehicle.nickname}`;
+  } else {
+    nickname.hidden = true;
+  }
 
   vehicleInfo.querySelectorAll("p")[1].textContent =
-    `Mileage: ${vehicle.mileage} miles`;
+    `Mileage: ${vehicle.mileage.toLocaleString()} miles`;
   const maintenanceLink = document.createElement("a");
 
   maintenanceLink.href = `/add-maintenance/?id=${vehicle.id}`;
-  maintenanceLink.textContent = "Add Maintenance";
+  maintenanceLink.textContent = "+ Add Maintenance";
+  maintenanceLink.classList.add("add-maintenance-button");
 
-  vehicleInfo.appendChild(maintenanceLink);
+  vehicleInfo
+    .querySelector(".vehicle-information")
+    .appendChild(maintenanceLink);
 } else {
   vehicleInfo.textContent = "Vehicle not found.";
 }

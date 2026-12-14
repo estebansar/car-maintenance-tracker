@@ -1,5 +1,11 @@
-import { getVehicles, getMaintenance, saveMaintenance } from "./storage.js";
+import {
+  getVehicles,
+  getMaintenance,
+  saveMaintenance,
+  saveVehicles,
+} from "./storage.js";
 import { loadHeaderFooter } from "./utils.js";
+import { resizePhoto } from "./photoHelper.js";
 
 loadHeaderFooter();
 
@@ -47,7 +53,7 @@ loadServices();
 
 const maintenanceForm = document.querySelector("#maintenance-form");
 
-maintenanceForm.addEventListener("submit", function (event) {
+maintenanceForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
   if (!vehicle) {
@@ -57,6 +63,19 @@ maintenanceForm.addEventListener("submit", function (event) {
 
   const serviceSelect = document.querySelector("#service");
 
+  const receiptFile = document.querySelector("#receipt").files[0];
+  let receiptPhoto = "";
+
+  if (receiptFile) {
+    try {
+      receiptPhoto = await resizePhoto(receiptFile);
+    } catch (error) {
+      console.error(error);
+      alert("Unable to process the receipt image.");
+      return;
+    }
+  }
+
   const record = {
     id: Date.now(),
     vehicleId: vehicleId,
@@ -65,13 +84,25 @@ maintenanceForm.addEventListener("submit", function (event) {
     mileage: Number(document.querySelector("#mileage").value),
     cost: document.querySelector("#cost").value,
     notes: document.querySelector("#notes").value,
+    location: document.querySelector("#location").value,
+    receipt: receiptPhoto,
   };
 
   const maintenance = getMaintenance();
 
   maintenance.push(record);
 
-  saveMaintenance(maintenance);
+  try {
+    saveMaintenance(maintenance);
+  } catch (error) {
+    console.error(error);
+    alert("Unable to save maintenance. Storage may be full.");
+    return;
+  }
+  if (record.mileage > vehicle.mileage) {
+    vehicle.mileage = record.mileage;
+    saveVehicles(vehicles);
+  }
 
   window.location.href = `/vehicle-details/?id=${vehicleId}`;
 });

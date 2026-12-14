@@ -55,6 +55,15 @@ async function loadServices() {
     option.textContent = service.name;
     serviceSelect.appendChild(option);
   });
+
+  // add the planned AI service to the dropdown
+  if (plannedTask) {
+    const option = document.createElement("option");
+    option.value = "planned-service";
+    option.textContent = plannedTask.task;
+    serviceSelect.appendChild(option);
+    option.selected = true;
+  }
 }
 
 loadServices();

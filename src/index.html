@@ -5,29 +5,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Car Maintenance Tracker</title>
+  <link rel="stylesheet" href="./css/styl.css" />
 </head>
 
 <body>
-  <header>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/add-vehicle/">Add Vehicle</a>
-    </nav>
-  </header>
-
-  <h1>Car Maintenance Tracker</h1>
-  <p>Keep track of your vehicles and maintenance history.</p>
+  <header id="main-header"></header>
 
   <main>
+    <h1>Dashboard</h1>
+    <p>Keep track of your vehicles and maintenance history.</p>
+
     <section>
       <h2>My Vehicles</h2>
       <div id="vehicle-list"></div>
     </section>
+
+    <section>
+      <h2>Upcoming Maintenance</h2>
+      <p>Estimated maintenance based on your service history.</p>
+      <div id="upcoming-maintenance"></div>
+    </section>
   </main>
+
+  <footer id="main-footer"></footer>
 
   <script type="module" src="./js/main.js"></script>
 </body>
-
-
 
 </html>

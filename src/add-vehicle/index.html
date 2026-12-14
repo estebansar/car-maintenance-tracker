@@ -5,28 +5,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Add Vehicle</title>
+  <link rel="stylesheet" href="../css/styl.css" />
 </head>
 
 <body>
-  <h1>Add Vehicle</h1>
-  <form id="vehicle-form">
-    <label for="make">Make</label>
-    <input type="text" id="make" name="make" required />
+  <header id="main-header"></header>
 
-    <label for="model">Model</label>
-    <input type="text" id="model" name="model" required />
 
-    <label for="year">Year</label>
-    <input type="number" id="year" name="year" required />
+  <main>
+    <h1>Add Vehicle</h1>
+    <form id="vehicle-form">
+      <label for="make">Make</label>
+      <input type="text" id="make" name="make" required />
 
-    <label for="mileage">Mileage</label>
-    <input type="number" id="mileage" name="mileage" min="0" required />
+      <label for="model">Model</label>
+      <input type="text" id="model" name="model" required />
 
-    <label for="nickname">Nickname (optional)</label>
-    <input type="text" id="nickname" name="nickname" />
+      <label for="year">Year</label>
+      <input type="number" id="year" name="year" required />
 
-    <button type="submit">Save Vehicle</button>
-  </form>
+      <label for="mileage">Mileage</label>
+      <input type="number" id="mileage" name="mileage" min="0" required />
+
+      <label for="nickname">Nickname (optional)</label>
+      <input type="text" id="nickname" name="nickname" />
+
+      <label for="photo">Vehicle Photo (optional)</label>
+
+      <div class="photo-upload">
+        <label for="photo" class="photo-placeholder">
+          <span>+</span>
+          <span>Add Image</span>
+          <small>Take a photo or upload one</small>
+        </label>
+
+        <input type="file" id="photo" name="photo" accept="image/*" />
+
+        <img id="photo-preview" alt="Vehicle photo preview" hidden />
+      </div>
+
+      <a href="/">Cancel</a>
+      <button type="submit">Save Vehicle</button>
+    </form>
+  </main>
+
+  <footer id="main-footer"></footer>
 
   <script type="module" src="../js/vehicles.js"></script>
 </body>

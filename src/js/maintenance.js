@@ -1,4 +1,7 @@
 import { getVehicles, getMaintenance, saveMaintenance } from "./storage.js";
+import { loadHeaderFooter } from "./utils.js";
+
+loadHeaderFooter();
 
 const params = new URLSearchParams(window.location.search);
 
@@ -14,6 +17,12 @@ const selectedVehicle = document.querySelector("#selected-vehicle");
 
 if (vehicle) {
   selectedVehicle.textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
+
+  document.querySelector("#back-to-details").href =
+    `/vehicle-details/?id=${vehicleId}`;
+
+  document.querySelector("#cancel-maintenance").href =
+    `/vehicle-details/?id=${vehicleId}`;
 } else {
   selectedVehicle.textContent = "Vehicle not found.";
 }

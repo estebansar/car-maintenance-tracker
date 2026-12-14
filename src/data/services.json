@@ -1,34 +1,42 @@
 [
   {
     "id": 1,
-    "name": "Oil Change"
+    "name": "Oil Change",
+    "intervalMiles": 5000
   },
   {
     "id": 2,
-    "name": "Tire Rotation"
+    "name": "Tire Rotation",
+    "intervalMiles": 5000
   },
   {
     "id": 3,
-    "name": "Brake Replacement"
+    "name": "Brake Replacement",
+    "intervalMiles": null
   },
   {
     "id": 4,
-    "name": "Air Filter Replacement"
+    "name": "Air Filter Replacement",
+    "intervalMiles": 15000
   },
   {
     "id": 5,
-    "name": "Battery Replacement"
+    "name": "Battery Replacement",
+    "intervalMiles": null
   },
   {
     "id": 6,
-    "name": "Transmission Service"
+    "name": "Transmission Service",
+    "intervalMiles": 60000
   },
   {
     "id": 7,
-    "name": "Coolant Service"
+    "name": "Coolant Service",
+    "intervalMiles": 50000
   },
   {
     "id": 8,
-    "name": "Other Repair"
+    "name": "Other Repair",
+    "intervalMiles": null
   }
 ]

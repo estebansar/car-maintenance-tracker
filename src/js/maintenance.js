@@ -32,6 +32,8 @@ const selectedVehicle = document.querySelector("#selected-vehicle");
 if (vehicle) {
   selectedVehicle.textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
 
+  document.querySelector("#mileage").value = vehicle.mileage; // fill in the last recorded mileage
+
   document.querySelector("#back-to-details").href =
     `/vehicle-details/?id=${vehicleId}`;
 

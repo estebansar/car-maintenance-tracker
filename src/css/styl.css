@@ -739,3 +739,54 @@ nav .add-vehicle-button:hover {
 .logo-accent {
   color: #6ee7b7;
 }
+
+/* dashboard navigation */
+.dashboard-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.dashboard-nav a {
+  background-color: #ffffff;
+  color: #16324f;
+  padding: 12px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+nav.dashboard-nav a:hover,
+nav.dashboard-nav a.active {
+  background-color: #16324f;
+  color: #ffffff;
+}
+
+/* maintenance expense summary */
+.expense-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.expense-card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.expense-card p {
+  color: #64748b;
+  margin: 0;
+}
+
+.expense-card h3 {
+  color: #16324f;
+  font-size: 1.8rem;
+  margin: 8px 0 0;
+}

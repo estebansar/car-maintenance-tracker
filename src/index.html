@@ -15,17 +15,15 @@
     <h1>Dashboard</h1>
     <p>Keep track of your vehicles and maintenance history.</p>
 
-    <section>
-      <h2>My Vehicles</h2>
-      <div id="vehicle-list"></div>
-    </section>
+    <!-- dashboard navigation -->
+    <nav class="dashboard-nav" aria-label="Dashboard navigation">
+      <a href="#vehicles">My Vehicles</a>
+      <a href="#upcoming">Upcoming Maintenance</a>
+      <a href="#expenses">Maintenance Expenses</a>
+    </nav>
 
-    <section>
-      <h2>Upcoming Maintenance</h2>
-      <p>Estimated service intervals based on your maintenance history.
-        Check your owner's manual for manufacturer recommendations.</p>
-      <div id="upcoming-maintenance"></div>
-    </section>
+    <!-- dynamic dashboard content -->
+    <section id="dashboard-view"></section>
   </main>
 
   <footer id="main-footer"></footer>

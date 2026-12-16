@@ -728,3 +728,14 @@ nav .add-vehicle-button:hover {
 .todo-item {
   display: block;
 }
+
+/* header logo styling */
+.logo-icon {
+  color: #6ee7b7;
+  font-size: 1.3em;
+  margin-right: 6px;
+}
+
+.logo-accent {
+  color: #6ee7b7;
+}
